@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pour toi mon amour</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffe6ff, #ff9ad5, #ff4f9a);
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 0% 0%, #ffffff33, transparent 60%),
+                  radial-gradient(circle at 100% 0%, #ffd6f866, transparent 55%),
+                  radial-gradient(circle at 50% 100%, #ff3e9dcc, transparent 60%);
+      opacity: 0.9;
+      z-index: -2;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 26px;
+      padding: 28px 22px 22px;
+      max-width: 430px;
+      width: 90%;
+      box-shadow: 0 22px 60px rgba(255, 0, 120, 0.55);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, #ffffff55, transparent);
+      top: -90px;
+      right: -40px;
+      opacity: 0.7;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-bottom: 18px;
+    }
+
+    .heart {
+      width: 70px;
+      height: 70px;
+      background: #ff2f7d;
+      position: relative;
+      transform: rotate(-45deg);
+      margin: 0 auto 18px;
+      animation: heartbeat 1.15s infinite;
+      box-shadow: 0 0 35px rgba(255, 47, 125, 0.9);
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      width: 70px;
+      height: 70px;
+      background: #ff2f7d;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .heart::before {
+      top: -35px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 35px;
+      top: 0;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: rotate(-45deg) scale(1); }
+      25% { transform: rotate(-45deg) scale(1.2); }
+      45% { transform: rotate(-45deg) scale(1); }
+      60% { transform: rotate(-45deg) scale(1.25); }
+      100% { transform: rotate(-45deg) scale(1); }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.22em;
+    }
+
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+      letter-spacing: 0;
+    }
+
+    .btn {
+      width: 100%;
+      border-radius: 999px;
+      padding: 11px 14px;
+      border: none;
+      cursor: pointer;
+      margin-top: 4px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      background: linear-gradient(135deg, #ff6fb5, #ff2f7d);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(255, 0, 140, 0.7);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 14px 30px rgba(255, 0, 140, 0.9);
+      filter: brightness(1.06);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 6px 14px rgba(255, 0, 120, 0.6);
+    }
+
+    .error {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #ffe5f4;
+      min-height: 18px;
+    }
+
+    .message-container {
+      display: none;
+      margin-top: 12px;
+      text-align: center;
+      animation: fadeIn 0.7s ease forwards;
+    }
+
+    .love-text {
+      font-size: 1.08rem;
+      line-height: 1.7;
+      margin-top: 6px;
+      position: relative;
+      padding: 8px 4px 0;
+      animation: floatText 3.2s ease-in-out infinite;
+    }
+
+    .love-text span {
+      display: inline-block;
+      background: linear-gradient(135deg, #ffe5ff, #ffd2f5);
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 18px rgba(255, 255, 255, 0.6);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatText {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+      100% { transform: translateY(0); }
+    }
+
+    .message-hearts span {
+      position: absolute;
+      color: #ffe5f7;
+      opacity: 0.7;
+      font-size: 18px;
+      animation: orbit 4s linear infinite;
+    }
+
+    .message-hearts span:nth-child(1) { top: -8px; left: 18%; animation-delay: 0s; }
+    .message-hearts span:nth-child(2) { top: 4px; right: 12%; animation-delay: 0.6s; }
+    .message-hearts span:nth-child(3) { bottom: -6px; left: 10%; animation-delay: 1.2s; }
+    .message-hearts span:nth-child(4) { bottom: 2px; right: 20%; animation-delay: 1.8s; }
+
+    @keyframes orbit {
+      0% { transform: translateY(0) scale(1); opacity: 0.4; }
+      50% { transform: translateY(-4px) scale(1.2); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 0.4; }
+    }
+
+    .floating-hearts {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .floating-hearts span {
+      position: absolute;
+      color: #ffe5f7;
+      opacity: 0.35;
+      animation: rise 9s linear infinite;
+      font-size: 18px;
+    }
+
+    .floating-hearts span:nth-child(1) { left: 8%; animation-delay: 0s; font-size: 20px; }
+    .floating-hearts span:nth-child(2) { left: 22%; animation-delay: 1.8s; font-size: 16px; }
+    .floating-hearts span:nth-child(3) { left: 40%; animation-delay: 3.2s; font-size: 22px; }
+    .floating-hearts span:nth-child(4) { left: 62%; animation-delay: 4.6s; font-size: 18px; }
+    .floating-hearts span:nth-child(5) { left: 78%; animation-delay: 6s; font-size: 24px; }
+    .floating-hearts span:nth-child(6) { left: 90%; animation-delay: 7.4s; font-size: 15px; }
+
+    @keyframes rise {
+      0% { bottom: -20px; transform: translateX(0); opacity: 0; }
+      10% { opacity: 0.4; }
+      50% { transform: translateX(-18px); opacity: 0.7; }
+      90% { opacity: 0; }
+      100% { bottom: 110%; transform: translateX(18px); opacity: 0; }
+    }
+
+    .copyright {
+      margin-top: 16px;
+      font-size: 0.75rem;
+      text-align: center;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts">
+    <span>❤</span>
+    <span>❤</span>
+    <span>❤</span>
+    <span>❤</span>
+    <span>❤</span>
+    <span>❤</span>
+  </div>
+
+  <div class="card">
+    <div id="gate">
+      <div class="heart"></div>
+      <h1>Un secret rien que pour toi</h1>
+      <p class="subtitle">Entre ton code anniversaire pour découvrir mon message d'amour.</p>
+
+      <div class="form-group">
+        <label for="code">Code (JJ-MM-AAAA)</label>
+        <input id="code" type="password" placeholder="••-••-••••" autocomplete="off" />
+      </div>
+      <button class="btn" onclick="checkCode()">Ouvrir mon coeur</button>
+      <div id="error" class="error"></div>
+    </div>
+
+    <div id="message" class="message-container">
+      <div class="heart"></div>
+      <div class="message-hearts">
+        <span>❤</span>
+        <span>❤</span>
+        <span>❤</span>
+        <span>❤</span>
+      </div>
+      <p class="love-text">
+        <span>
+          Depuis que tu es dans ma vie, chaque jour devient plus doux, plus rose et plus beau grâce à toi.  
+          Tu es mon sourire, ma douceur, mon endroit préféré au monde.  
+          Aujourd’hui, je te célèbre, mais en vrai, c’est mon cœur qui a de la chance de t’avoir… je t’aime infiniment. 💖
+        </span>
+      </p>
+    </div>
+
+    <p class="copyright">
+      Créé pour toi, avec tout mon amour.
+    </p>
+  </div>
+
+  <script>
+    const CORRECT_CODE = "02-03-2007"; // <-- ton vrai code ici
+
+    function checkCode() {
+      const input = document.getElementById("code");
+      const error = document.getElementById("error");
+      const gate = document.getElementById("gate");
+      const message = document.getElementById("message");
+
+      if (input.value.trim() === CORRECT_CODE) {
+        error.textContent = "";
+        gate.style.display = "none";
+        message.style.display = "block";
+      } else {
+        error.textContent = "Petit indice : pense à ta date d'anniversaire au format JJ-MM-AAAA.";
+      }
+    }
+
+    document.getElementById("code").addEventListener("keyup", function (e) {
+      if (e.key === "Enter") {
+        checkCode();
+      }
+    });
+  </script>
+</body>
+</html>
